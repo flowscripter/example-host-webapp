@@ -1,14 +1,24 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>template-bun-webapp</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>example-host-webapp</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "@flowscripter/pluggable-io-framework-api": "./shared/pluggable-io-framework-api.js"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js"></script>
   </head>
   <body>
-    <h2>template-bun-webapp</h2>
-    <p>Project template for a webapp with Bun and Rust compiled to WASM library dependencies.</p>
-    <label for="console">Console:</label>
-    <br />
-    <textarea cols="80" rows="20" id="console"></textarea>
-    <script type="module" src="../src/main.ts"></script>
+    <h1>example-host-webapp</h1>
+    <p>Example browser host for dynamic-plugin-framework plugins.</p>
+    <h2>Error Thrown by a Plugin</h2>
+    <output id="read-result">Loading...</output>
+    <h2>Plugin Needing an Unsupported API Version</h2>
+    <output id="range-result">Loading...</output>
   </body>
 </html>
