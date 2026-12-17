@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Template for a browser webapp using Bun, with dependencies on a plain Bun library and a Rust-compiled-to-WASM library.
+Example browser host for `@flowscripter/dynamic-plugin-framework` plugins. It shares `@flowscripter/pluggable-io-framework-api` with them through an import map. Created from `template-bun-webapp`.
 
 ## Commands
 
@@ -15,11 +15,17 @@ bun install
 # Test
 bun test
 
-# Serve dev version (check browser console for output)
-bun html/index.html
-
-# Bundle for production
+# Bundle into dist/
 bun run build
+
+# Serve dist/ at http://127.0.0.1:4173
+bun run serve
+
+# Bundle, then run the Playwright tests in Chromium and Firefox
+bun run test:browser
+
+# Type check
+bunx tsc --noEmit
 
 # Lint and format
 bunx oxlint src/ tests/
@@ -30,24 +36,29 @@ Functional tests use Python Behave + Selenium (geckodriver) against the bundled 
 
 ## Architecture
 
-- `html/index.html` -- entry point; loads `src/main.ts` as a module script
-- `src/main.ts` -- browser bootstrap: patches `console.info` to mirror output into a `<textarea id="console">`, then calls `hello()`
-- `src/hello.ts` -- core logic; calls into both library dependencies and logs greetings
-- `build.ts` -- Bun.build config: bundles `html/index.html` -> `dist/` with minification
-- `tests/hello_test.ts` -- unit test for `hello()` using `bun:test`
+- `html/index.html` -- the page, with the import map; `build.ts` copies it unchanged
+- `src/main.ts` -- browser bootstrap: calls `describeSharedModules`, loads both plugins and writes to the `<output>` elements `#read-result` and `#range-result`
+- `src/host.ts` -- loads a plugin with `DefaultPluginManager` and `UrlListPluginRepository`, and describes the outcome
+- `src/ExampleReader.ts` -- extension point and interface shared by the host and the plugins
+- `src/plugins/` -- fixture plugins, each built to `dist/plugins/<name>.js`
+- `build.ts` -- separate `Bun.build` calls for the API package, the host and the plugins, with fixed names
+- `serve.ts` -- static server for `dist/`, also used by Playwright
+- `tests/host_test.ts` -- unit tests for `src/host.ts` under Bun
+- `tests/browser/*.pw.ts` -- Playwright tests; `bun test` doesn't collect this suffix
 
-### Dependencies
+### Rules
 
-- `@flowscripter/template-bun-library` -- plain Bun/TS library (`bunLib.world()`)
-- `@flowscripter/template-bun-wasm-rust-library` -- async WASM library (`await wasmLib.world()`)
-
-The WASM library call is async; `hello()` must be awaited.
+- Never bundle `@flowscripter/pluggable-io-framework-api` into the host or a plugin: keep it `external`, or `instanceof` fails across the boundary.
+- A new shared module needs a build step, an import map entry and a `describeSharedModules` version.
+- Keep URLs relative to the page, because GitHub Pages serves the site under `/example-host-webapp/`.
+- `build.ts` shims `node:os` until a dynamic-plugin-framework release bundles for the browser (flowscripter/dynamic-plugin-framework#167). See `design/adr/0001-fixed-name-shared-modules.md`.
 
 ## CI/CD
 
 GitHub Actions:
 
 - PR validation: `validate-bun-webapp-pr.yml`
+- Browser tests: the shared test actions run `test:browser` on the Linux x64 runner because `package.json` defines it
 - Release builds: `release-bun-webapp.yml`
 - Daily dependency check: `check-bun-dependencies.yml`
 

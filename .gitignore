@@ -182,3 +182,5 @@ dist/*
 .claude/*
 !.claude/CLAUDE.md
 !.claude/skills/
+playwright-report/
+test-results/
