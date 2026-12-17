@@ -1,6 +1,6 @@
 {
   "name": "@flowscripter/example-host-webapp",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Example browser host webapp for dynamic-plugin-framework plugins",
   "keywords": [
