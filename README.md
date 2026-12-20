@@ -12,7 +12,7 @@
 
 The page loads two fixture plugins by URL and shows that:
 
-- an error thrown by a plugin is an `instanceof` the host's own `PermanentIOError`
+- an error thrown by a plugin is an `instanceof` the host's own [`PermanentIOError`](https://flowscripter.github.io/pluggable-io-framework-api/classes/PermanentIOError.html)
 - a plugin which needs a version of a shared module that the host doesn't provide is rejected
 
 ## Hosted Webapp Demo
@@ -21,7 +21,7 @@ Go to: https://flowscripter.github.io/example-host-webapp/
 
 ## Sharing Modules With Plugins
 
-**The host must import a shared package through the same import map specifier as its plugins.** A class such as `PermanentIOError` has one identity only if the host and every plugin get it from the same module URL. A host that bundles its own copy has a second class, and `instanceof` is false for errors thrown by plugins.
+**The host must import a shared package through the same import map specifier as its plugins.** A class such as [`PermanentIOError`](https://flowscripter.github.io/pluggable-io-framework-api/classes/PermanentIOError.html) has one identity only if the host and every plugin get it from the same module URL. A host that bundles its own copy has a second class, and `instanceof` is false for errors thrown by plugins.
 
 To follow the rule for `@flowscripter/pluggable-io-framework-api`:
 
@@ -39,7 +39,7 @@ To follow the rule for `@flowscripter/pluggable-io-framework-api`:
    ```
 
 3. The host bundle and the plugins are built with the package as `external`, so both keep the bare import.
-4. `src/main.ts` calls `describeSharedModules` with the version of the package. A plugin declares the range it needs in `sharedModules`, and the framework rejects it if the version is outside that range.
+4. `src/main.ts` calls [`describeSharedModules`](https://flowscripter.github.io/dynamic-plugin-framework/functions/describeSharedModules.html) with the version of the package. A plugin declares the range it needs in `sharedModules`, and the framework rejects it if the version is outside that range.
 
 The following diagram shows how the modules are loaded:
 

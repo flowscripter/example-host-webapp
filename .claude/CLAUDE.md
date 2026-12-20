@@ -65,3 +65,7 @@ GitHub Actions:
 ## Badges and Coverage
 
 README badges (version, coverage, docs, license) are SVGs served from this repo's orphan `badges` branch, written on each release by the shared `release-bun-webapp.yml`; build uses GitHub's workflow badge. The coverage gate uses the org default thresholds (no `with:` block in `validate-bun-webapp-pr.yml`), so keep line coverage at or above 80%.
+
+## API Doc Links
+
+The shared check gates PRs on README symbols linking to their API docs. This webapp publishes no typedoc, so only dependency symbols (`@flowscripter/*`) get links. Fix them with `python3 -I ~/projects/flowscripter/.github/actions/api-doc-links/api_doc_links.py --fix` from the repo root.
