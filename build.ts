@@ -4,7 +4,7 @@ import type { BunPlugin } from "bun";
 const API = "@flowscripter/pluggable-io-framework-api";
 const { version } = await Bun.file(`node_modules/${API}/package.json`).json();
 
-// dynamic-plugin-framework default-imports node:os, and Bun's browser polyfill has no default export
+// dynamic-plugin-framework imports node:os, and Bun's browser polyfill has no homedir; the shim covers default and namespace imports
 const nodeOsShim: BunPlugin = {
   name: "node-os-shim",
   setup(build) {
@@ -13,7 +13,7 @@ const nodeOsShim: BunPlugin = {
       namespace: "node-os-shim",
     }));
     build.onLoad({ filter: /.*/, namespace: "node-os-shim" }, () => ({
-      contents: `export default { homedir: () => "/" };`,
+      contents: `export const homedir = () => "/"; export default { homedir };`,
       loader: "js",
     }));
   },
