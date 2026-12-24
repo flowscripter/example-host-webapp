@@ -45,7 +45,8 @@ test("host and plugins import the API through the import map specifier", async (
   for (const script of ["main.js", "plugins/example-plugin.js"]) {
     const source = await (await request.get(`/${script}`)).text();
     expect(source).toMatch(new RegExp(`from\\s*"${API}"`));
-    expect(source).not.toContain("extends Error");
+    // dynamic-plugin-framework's own error classes are bundled into the host; only the API's must not be
+    expect(source).not.toMatch(/name\s*=\s*"(Permanent|Transient)IOError"/);
   }
 });
 
