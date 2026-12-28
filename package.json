@@ -24,7 +24,7 @@
     "test:browser": "bun run build && playwright test"
   },
   "dependencies": {
-    "@flowscripter/dynamic-plugin-framework": "^2.7.0",
+    "@flowscripter/dynamic-plugin-framework": "^2.8.0",
     "@flowscripter/pluggable-io-framework-api": "^3.3.0"
   },
   "devDependencies": {
